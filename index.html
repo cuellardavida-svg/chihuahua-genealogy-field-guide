@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mexican Civil Registration — Genealogy Field Guide</title>
+  <style>
+    :root {
+      --accent: #8b1a1a;
+      --bg: #fdfaf5;
+      --text: #1c1c1c;
+      --muted: #555;
+      --border: #d4c9b0;
+      --code-bg: #f0ece1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    header h1 { font-size: 1.9rem; color: var(--accent); }
+    header p { color: var(--muted); font-style: italic; margin-top: 0.4rem; }
+    nav {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    nav h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6rem; color: var(--muted); }
+    nav ol { padding-left: 1.4rem; }
+    nav li { margin: .25rem 0; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .4rem;
+      margin-bottom: 1rem;
+    }
+    h3 { font-size: 1.1rem; margin: 1.25rem 0 .5rem; }
+    p { margin-bottom: .8rem; }
+    ul, ol { padding-left: 1.5rem; margin-bottom: .8rem; }
+    li { margin: .3rem 0; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .93rem; }
+    th { background: var(--accent); color: #fff; text-align: left; padding: .5rem .75rem; }
+    td { padding: .45rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--code-bg); }
+    code {
+      font-family: 'Courier New', monospace;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: .05em .35em;
+      font-size: .9em;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--code-bg);
+      padding: .75rem 1rem;
+      margin: 1rem 0;
+      font-size: .95rem;
+    }
+    .callout strong { color: var(--accent); }
+    .disclaimer {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      background: #fff8f0;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 3rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Mexican Civil Registration — Genealogy Field Guide</h1>
+    <p>A practical reference for researching families in Mexican civil archives, FamilySearch collections, and related sources.</p>
+  </header>
+
+  <div class="callout">
+    <strong>Regional Note:</strong> This guide uses <strong>Chihuahua</strong> as a generalized, anonymized illustrative region. The underlying case research is more closely tied to <strong>Estado de México</strong> — including confirmed events in <em>El Oro, México</em> and possibly <em>Distrito Federal / Mexico City</em>. The abstraction is intentional to reduce identifiability while keeping the methodology fully reusable across Mexican states.
+  </div>
+
+  <nav>
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#record-structure">Record Structure</a></li>
+      <li><a href="#familysearch-workflows">FamilySearch Workflows</a></li>
+      <li><a href="#ocr-indexing">OCR &amp; Indexing Issues</a></li>
+      <li><a href="#name-variants">Name Variants</a></li>
+      <li><a href="#research-strategy">Research Strategy</a></li>
+      <li><a href="#ethical-ai">Ethical AI-Assisted Methods</a></li>
+      <li><a href="#disclaimer">Disclaimer</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="record-structure">
+    <h2>1. Record Structure</h2>
+    <p>Mexican civil registration (<em>registro civil</em>) began nationally after the Reform Laws of 1857–1859 and the Civil Registry Law of 1859. Coverage varies widely by state and municipality; records before the 1860s may not exist at the civil level and should be sought in parish registers (<em>libros parroquiales</em>).</p>
+
+    <h3>Three Core Register Types</h3>
+    <table>
+      <thead>
+        <tr><th>Register</th><th>Spanish Term</th><th>Key Fields</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Birth</td>
+          <td><em>Acta de Nacimiento</em></td>
+          <td>Child's full name, date &amp; place of birth, names of father and mother, names of maternal/paternal grandparents (often), witnesses (<em>testigos</em>), registrar signature.</td>
+        </tr>
+        <tr>
+          <td>Marriage</td>
+          <td><em>Acta de Matrimonio</em></td>
+          <td>Bride &amp; groom names, ages, birthplaces, parents' names, witnesses, civil/religious date, any prior marriages (<em>viudez</em>).</td>
+        </tr>
+        <tr>
+          <td>Death</td>
+          <td><em>Acta de Defunción</em></td>
+          <td>Deceased's name, age, birthplace, marital status, parents' names (if known), cause of death, informant, burial location.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Common Abbreviations</h3>
+    <table>
+      <thead>
+        <tr><th>Abbreviation</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>h.l.</code></td><td><em>hijo/a legítimo/a</em> — legitimate child</td></tr>
+        <tr><td><code>h.n.</code></td><td><em>hijo/a natural</em> — natural (non-marital) child</td></tr>
+        <tr><td><code>vda.</code> / <code>vdo.</code></td><td><em>viuda / viudo</em> — widow / widower</td></tr>
+        <tr><td><code>d.o.</code></td><td><em>de oficio</em> — by trade/occupation</td></tr>
+        <tr><td><code>f.</code></td><td><em>folio</em> — page or folio number</td></tr>
+        <tr><td><code>pbro.</code></td><td><em>presbítero</em> — priest (in religious records)</td></tr>
+        <tr><td><code>Mpio.</code></td><td><em>Municipio</em> — municipality</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Margin Notes &amp; Annotations</h3>
+    <p>Later annotations (e.g., death noted in margin of a birth register, or divorce annotation on a marriage entry) are common and legally significant. Always scan margins before concluding a record lacks follow-up information.</p>
+
+    <h3>Witness Conventions</h3>
+    <p>Two witnesses (<em>testigos</em>) were typically required. Recurring witnesses across a family's records often indicate neighbors, compadres, or extended kin — valuable cluster-research leads.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="familysearch-workflows">
+    <h2>2. FamilySearch Workflows</h2>
+    <p>FamilySearch (<a href="https://www.familysearch.org" target="_blank" rel="noopener">familysearch.org</a>) holds one of the largest collections of digitized Mexican civil and parish records, accessible free of charge.</p>
+
+    <h3>Finding Mexican Civil Registration Collections</h3>
+    <ol>
+      <li>Go to <strong>Search → Records</strong> and select <em>Browse All Published Collections</em>.</li>
+      <li>Filter by <strong>Place: Mexico</strong> and type "civil registration" or the state name (e.g., "México" for Estado de México, "Chihuahua", "Distrito Federal").</li>
+      <li>Note whether a collection is <strong>indexed</strong> (searchable by name) or <strong>browse-only</strong> (image navigation only).</li>
+    </ol>
+
+    <h3>Browse-Only Films</h3>
+    <p>Many microfilmed collections have been digitized but not yet indexed. To use them:</p>
+    <ol>
+      <li>Locate the collection; click <em>Browse Images</em>.</li>
+      <li>Navigate by jurisdiction → year → volume. Volumes are typically organized chronologically within a <em>juzgado</em> (civil registry office).</li>
+      <li>Use the register's internal index (<em>índice</em>), usually at the front or back of each volume, to locate entries by surname initial.</li>
+    </ol>
+
+    <h3>Citing FamilySearch Sources</h3>
+    <p>A minimal citation includes: collection title, item/film number or DGS number, image number, entry description, and access date. Example:</p>
+    <p><code>"México, Chihuahua, registros civiles, 1861–1963," FamilySearch (https://familysearch.org/ark:/...), image 47, birth entry for [name], [date]; citing Archivo del Registro Civil de [municipality].</code></p>
+
+    <h3>Linked vs. Unlinked Images</h3>
+    <p>If a FamilySearch person record links to an image, verify the image yourself — automated linking can attach the wrong entry. Always read the original record, not only the index card.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="ocr-indexing">
+    <h2>3. OCR &amp; Indexing Issues</h2>
+    <p>Automated OCR and volunteer indexing introduce predictable error patterns. Understanding them helps you search around them.</p>
+
+    <h3>Common OCR Substitutions</h3>
+    <table>
+      <thead>
+        <tr><th>Written</th><th>OCR Often Reads</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>rr (double r)</td><td>n, m, ri, or dropped entirely</td></tr>
+        <tr><td>ll (double l)</td><td>ll, li, or 11 (number)</td></tr>
+        <tr><td>ñ</td><td>n, fi, or ñ depending on font/scan quality</td></tr>
+        <tr><td>v / b</td><td>Frequently swapped in both directions</td></tr>
+        <tr><td>c / e / o</td><td>Confused in degraded ink or tight loops</td></tr>
+        <tr><td>1 (letter i) vs. 1 (numeral)</td><td>Often indistinguishable in cursive</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Search Strategies</h3>
+    <ul>
+      <li>Use <strong>wildcards</strong>: FamilySearch supports <code>*</code> (zero or more characters) and <code>?</code> (one character). Try <code>Guti?rrez</code> or <code>Gut*rrez</code>.</li>
+      <li>Search <strong>phonetically similar spellings</strong>: Jiménez / Ximénez / Gimenez; Cisneros / Sisneros.</li>
+      <li>Search by <strong>given name + birth year range only</strong> when surname indexing is unreliable.</li>
+      <li>If results are sparse, switch to <strong>browse-only mode</strong> and read registers page by page.</li>
+    </ul>
+
+    <h3>Volunteer Indexing Inconsistencies</h3>
+    <p>Names may be transliterated into English phonetics (e.g., "Jesus" for "Jesús"), truncated, or partially transcribed. If a known individual is absent from search results, assume indexing error before concluding absence from the record.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="name-variants">
+    <h2>4. Name Variants</h2>
+
+    <h3>Compound Given Names</h3>
+    <p>Mexican naming practice frequently uses compound given names (<em>nombres compuestos</em>). A child baptized <em>María Guadalupe</em> may appear in records as María, Guadalupe, or Lupe interchangeably. Track all forms across the lifecycle.</p>
+
+    <h3>Common Nicknames</h3>
+    <table>
+      <thead>
+        <tr><th>Formal Name</th><th>Common Nicknames</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Francisco</td><td>Paco, Pancho, Chico</td></tr>
+        <tr><td>José</td><td>Pepe, Chepe</td></tr>
+        <tr><td>Jesús</td><td>Chuy, Chucho</td></tr>
+        <tr><td>Guadalupe</td><td>Lupe, Lupita, Pita</td></tr>
+        <tr><td>Concepción</td><td>Concha, Conchita</td></tr>
+        <tr><td>Mercedes</td><td>Meche</td></tr>
+        <tr><td>Refugio</td><td>Cuca, Cuquita</td></tr>
+        <tr><td>Enrique / Enriqueta</td><td>Quique / Queta</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Patronymic &amp; Matronymic Surname Usage</h3>
+    <p>The standard Mexican surname system uses <em>apellido paterno</em> (father's first surname) followed by <em>apellido materno</em> (mother's first surname). In older records, the compound surname may appear hyphenated, abbreviated, or dropped depending on context. A widow may revert to using her birth surnames after a husband's death.</p>
+
+    <h3>Surname Spelling Drift</h3>
+    <p>Spelling was not standardized in 19th-century records. The same family may appear as: Rodríguez / Rodriguez / Rodrigues / Rodrigues. Geographic migration between states can also introduce regional spelling variants.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="research-strategy">
+    <h2>5. Research Strategy</h2>
+
+    <h3>The Genealogical Proof Standard (GPS)</h3>
+    <p>A well-reasoned genealogical conclusion rests on five elements (per BCG's <em>Genealogy Standards</em>):</p>
+    <ol>
+      <li><strong>Reasonably exhaustive search</strong> — consult all relevant sources before concluding.</li>
+      <li><strong>Complete and accurate citations</strong> — every source cited precisely enough to relocate.</li>
+      <li><strong>Analysis and correlation</strong> — evaluate each source; reconcile conflicting information.</li>
+      <li><strong>Resolution of conflicts</strong> — conflicting evidence must be addressed, not ignored.</li>
+      <li><strong>Soundly reasoned, written conclusion</strong> — the argument is coherent and documented.</li>
+    </ol>
+
+    <h3>Cluster Research</h3>
+    <p>When a direct ancestor cannot be found, research their cluster: siblings, in-laws, neighbors listed as witnesses, godparents (<em>padrinos</em>), and compadres. Clusters migrate together, share record-keeping patterns, and often appear in the same register volumes.</p>
+
+    <h3>Reasonably Exhaustive Search Checklist</h3>
+    <ul>
+      <li>Civil registration: births, marriages, deaths (all three registers, all relevant years)</li>
+      <li>Catholic parish records: baptisms, marriages, burials, <em>informaciones matrimoniales</em></li>
+      <li>Census records (<em>padrones</em>, <em>censos</em>) when available</li>
+      <li>Notarial records (<em>protocolos notariales</em>) for wills, property transactions</li>
+      <li>Military conscription records (<em>listas de reclutamiento</em>)</li>
+      <li>Immigration and emigration records if family crossed borders</li>
+      <li>Newspaper archives for obituaries, legal notices</li>
+    </ul>
+
+    <h3>Resolving Conflicting Evidence</h3>
+    <p>When two sources disagree (e.g., birth year differs by 3 years between a birth certificate and a marriage record), classify each source as <strong>original / derivative / authored</strong> and each piece of information as <strong>primary / secondary / undetermined</strong>. Weight accordingly and state your reasoning explicitly.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="ethical-ai">
+    <h2>6. Ethical AI-Assisted Methods</h2>
+
+    <div class="callout">
+      <strong>Principle:</strong> AI tools assist analysis; they do not replace the researcher's judgment, source citation, or proof argument. Every AI-assisted finding must be verified against original sources.
+    </div>
+
+    <h3>Appropriate Uses of AI in Genealogical Research</h3>
+    <ul>
+      <li><strong>Transcription assistance</strong>: Submit an image of a difficult handwritten entry to an LLM for a draft transcription. Always compare the draft to the original image character by character.</li>
+      <li><strong>Translation</strong>: Translating 19th-century Spanish legal formulae. Verify against standard paleography guides.</li>
+      <li><strong>Name variant generation</strong>: Ask an AI to suggest spelling variants of a surname for use in wildcard searches.</li>
+      <li><strong>Citation formatting</strong>: Assist with structuring a citation in Evidence Explained format.</li>
+      <li><strong>Research planning</strong>: Brainstorming record types or repositories for a specific time/place.</li>
+    </ul>
+
+    <h3>Risks to Mitigate</h3>
+    <table>
+      <thead>
+        <tr><th>Risk</th><th>Mitigation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hallucinated facts (invented names, dates, places)</td>
+          <td>Never accept AI output as a source. Treat it as a hypothesis requiring independent verification.</td>
+        </tr>
+        <tr>
+          <td>Confidentiality of living individuals</td>
+          <td>Do not submit personal data about living or recently deceased persons to third-party AI services without consent.</td>
+        </tr>
+        <tr>
+          <td>Opaque reasoning</td>
+          <td>Require that every conclusion cite a verifiable source, not "AI said so."</td>
+        </tr>
+        <tr>
+          <td>Anchoring bias</td>
+          <td>AI output can anchor you to a wrong assumption. Form your hypothesis before querying, then use AI to test, not to generate, your primary research question.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Disclosure</h3>
+    <p>If publishing research that incorporated AI assistance, disclose it: name the tool, describe how it was used, and state how the output was verified. This is consistent with BCG's transparency standards.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="disclaimer">
+    <h2>Disclaimer</h2>
+    <div class="disclaimer">
+      <p><strong>Not an official product.</strong> This guide is an independent, community-maintained reference. It is not affiliated with, endorsed by, or produced by FamilySearch, The Church of Jesus Christ of Latter-day Saints, the Mexican government, any state registro civil, or any professional genealogical certification body.</p>
+      <p><strong>Verify against original images.</strong> Indexes, transcriptions, AI-assisted readings, and the guidance in this document may contain errors. No genealogical conclusion should rest solely on a derivative source. Always examine the original record image.</p>
+      <p><strong>Privacy.</strong> This guide discusses research methodology only. Researchers are responsible for complying with applicable privacy laws and ethical standards when handling information about living or recently deceased individuals.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Mexican Civil Registration — Genealogy Field Guide &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; <a href="https://github.com/cuellardavida-svg/chihuahua-genealogy-field-guide" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
