@@ -1,0 +1,42 @@
+<<'EOF'
+name: New Method Note
+description: Suggest a new practical method or workflow note.
+title: "[Method] <short summary>"
+labels: ["method-note"]
+body:
+  - type: input
+    id: context
+    attributes:
+      label: Workflow context
+      description: Where does this method apply?
+      placeholder: "e.g., browse-only civil registration films"
+    validations:
+      required: true
+  - type: textarea
+    id: method_summary
+    attributes:
+      label: Method summary
+      description: Describe the method in concise steps.
+      placeholder: "Step 1... Step 2... Step 3..."
+    validations:
+      required: true
+  - type: textarea
+    id: risks_limits
+    attributes:
+      label: Risks or limits
+      description: When can this method fail or mislead?
+      placeholder: "Known limits, edge cases, cautions."
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_basis
+    attributes:
+      label: Evidence basis
+      options:
+        - Repeated case testing
+        - Single case observation
+        - Standard-based guidance
+        - Other
+    validations:
+      required: true
+EOF

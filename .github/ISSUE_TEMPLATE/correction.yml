@@ -1,0 +1,43 @@
+<<'EOF'
+name: Correction
+description: Report a factual, methodological, or wording correction.
+title: "[Correction] <short summary>"
+labels: ["correction"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Which section of index.html is affected?
+      placeholder: "e.g., OCR & Indexing Issues"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current problem
+      description: What is incorrect or unclear?
+      placeholder: "Describe the issue briefly."
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_fix
+    attributes:
+      label: Proposed correction
+      description: What should be changed?
+      placeholder: "Proposed revised text or approach."
+    validations:
+      required: true
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Evidence/source type
+      options:
+        - Original record image
+        - Archive catalog metadata
+        - Methodological standard (GPS/BCG/ICAPGen)
+        - Practical research experience
+        - Other
+    validations:
+      required: true
+EOF
