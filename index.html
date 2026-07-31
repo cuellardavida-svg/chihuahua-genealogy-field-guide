@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chihuahua Genealogy Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300..900;1,300..900&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root,[data-theme="light"]{
+  --color-bg:#f5f2eb;
+  --color-surface:#faf8f3;
+  --color-surface-2:#fdfcfa;
+  --color-surface-offset:#ede9df;
+  --color-divider:#ddd8cc;
+  --color-border:rgba(60,45,20,.12);
+  --color-text:#2a2218;
+  --color-text-muted:#6b6050;
+  --color-text-faint:#b0a895;
+  --color-primary:#7a3e10;
+  --color-primary-hover:#5c2d0a;
+  --color-primary-highlight:#e8d9c8;
+  --color-accent:#b87333;
+  --color-accent2:#4a7a5c;
+  --color-tag-bg:#e8d9c8;
+  --color-tag-text:#7a3e10;
+  --shadow-sm:0 1px 3px rgba(42,34,24,.08);
+  --shadow-md:0 4px 16px rgba(42,34,24,.10);
+  --shadow-lg:0 12px 40px rgba(42,34,24,.14);
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
+  --font-display:'Crimson Pro',Georgia,serif;
+  --font-body:'DM Sans','Helvetica Neue',sans-serif;
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+  --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;
+  --space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;
+  --transition:180ms cubic-bezier(.16,1,.3,1);
+  --content-narrow:640px;--content-default:960px;--content-wide:1160px;
+}
+[data-theme="dark"]{
+  --color-bg:#1a1610;--color-surface:#201c15;--color-surface-2:#252018;
+  --color-surface-offset:#1e1a13;--color-divider:#302a1e;--color-border:rgba(255,220,160,.10);
+  --color-text:#d8cfc0;--color-text-muted:#8a7e6e;--color-text-faint:#54493c;
+  --color-primary:#d4955a;--color-primary-hover:#e8a96e;--color-primary-highlight:#3a2e1e;
+  --color-accent:#d4955a;--color-accent2:#6ab085;
+  --color-tag-bg:#3a2e1e;--color-tag-text:#d4955a;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32);--shadow-lg:0 12px 40px rgba(0,0,0,.45);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --color-bg:#1a1610;--color-surface:#201c15;--color-surface-2:#252018;
+  --color-surface-offset:#1e1a13;--color-divider:#302a1e;--color-border:rgba(255,220,160,.10);
+  --color-text:#d8cfc0;--color-text-muted:#8a7e6e;--color-text-faint:#54493c;
+  --color-primary:#d4955a;--color-primary-hover:#e8a96e;--color-primary-highlight:#3a2e1e;
+  --color-accent:#d4955a;--color-accent2:#6ab085;
+  --color-tag-bg:#3a2e1e;--color-tag-text:#d4955a;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32);--shadow-lg:0 12px 40px rgba(0,0,0,.45);
+}}
+
+/* ─── BASE ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.65}
+img,svg{display:block;max-width:100%}
+a,button,[role="button"]{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition)}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+p,li{text-wrap:pretty;max-width:72ch}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.15;font-family:var(--font-display)}
+::selection{background:color-mix(in oklch,var(--color-primary) 22%,transparent);color:var(--color-text)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ─── LAYOUT ─── */
+.container{max-width:var(--content-default);margin-inline:auto;padding-inline:var(--space-5)}
+.container--wide{max-width:var(--content-wide)}
+.container--narrow{max-width:var(--content-narrow)}
+
+/* ─── HEADER / NAV ─── */
+.site-header{position:sticky;top:0;z-index:100;background:color-mix(in oklch,var(--color-bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-divider);padding-block:var(--space-3)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.logo-lockup{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:inherit}
+.logo-lockup svg{flex-shrink:0}
+.logo-name{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;color:var(--color-primary);letter-spacing:-.01em}
+.logo-sub{font-size:var(--text-xs);color:var(--color-text-muted);display:block;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:var(--space-5);list-style:none}
+.nav-links a{font-size:var(--text-sm);color:var(--color-text-muted);text-decoration:none;padding-block:var(--space-2)}
+.nav-links a:hover{color:var(--color-primary)}
+.header-actions{display:flex;align-items:center;gap:var(--space-3)}
+.btn-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-md);color:var(--color-text-muted);border:1px solid var(--color-border)}
+.btn-icon:hover{color:var(--color-primary);border-color:var(--color-primary-highlight);background:var(--color-primary-highlight)}
+.gh-btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:.45rem var(--space-4);background:var(--color-primary);color:#fff;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:500;text-decoration:none;white-space:nowrap}
+.gh-btn:hover{background:var(--color-primary-hover);color:#fff}
+@media(max-width:680px){
+  .nav-links{display:none}
+  .logo-sub{display:none}
+}
+
+/* ─── HERO ─── */
+.hero{padding:var(--space-16) 0 var(--space-12);border-bottom:1px solid var(--color-divider)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-5)}
+.hero-eyebrow svg{opacity:.7}
+.hero h1{font-size:var(--text-2xl);font-weight:700;color:var(--color-text);margin-bottom:var(--space-5);max-width:18ch;letter-spacing:-.02em}
+.hero h1 em{color:var(--color-primary);font-style:normal}
+.hero-desc{font-size:var(--text-lg);color:var(--color-text-muted);max-width:58ch;margin-bottom:var(--space-8);line-height:1.6}
+.hero-meta{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.meta-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem var(--space-3);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-xs);color:var(--color-text-muted)}
+.meta-pill strong{color:var(--color-text);font-weight:500}
+
+/* ─── TOC SIDEBAR LAYOUT ─── */
+.content-layout{display:grid;grid-template-columns:220px 1fr;gap:var(--space-10);padding-block:var(--space-10);align-items:start}
+@media(max-width:820px){.content-layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:5rem}
+.toc-title{font-size:var(--text-xs);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-faint);margin-bottom:var(--space-4)}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-2)}
+.toc-list a{font-size:var(--text-sm);color:var(--color-text-muted);text-decoration:none;padding:.2rem 0;display:block;border-left:2px solid transparent;padding-left:var(--space-3);transition:color var(--transition),border-color var(--transition)}
+.toc-list a:hover,.toc-list a.active{color:var(--color-primary);border-left-color:var(--color-primary)}
+.toc-group{margin-top:var(--space-4)}
+.toc-group-label{font-size:var(--text-xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-faint);margin-bottom:var(--space-2);padding-left:var(--space-3)}
+@media(max-width:820px){.toc{display:none}}
+
+/* ─── SECTIONS ─── */
+.doc-section{margin-bottom:var(--space-16)}
+.section-header{display:flex;align-items:baseline;gap:var(--space-4);margin-bottom:var(--space-6);padding-bottom:var(--space-3);border-bottom:1px solid var(--color-divider)}
+.section-number{font-family:var(--font-display);font-size:var(--text-xl);font-weight:300;color:var(--color-text-faint);flex-shrink:0;line-height:1}
+.section-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;color:var(--color-text)}
+.section-body{display:flex;flex-direction:column;gap:var(--space-6)}
+.section-body p{font-size:var(--text-base);color:var(--color-text);line-height:1.75}
+h3.subsection{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;color:var(--color-text);margin-bottom:var(--space-3)}
+
+/* ─── CARDS ─── */
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--space-4)}
+.card-title{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;margin-bottom:var(--space-2);color:var(--color-text)}
+.card-body{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.65}
+.card-tag{display:inline-block;background:var(--color-tag-bg);color:var(--color-tag-text);font-size:var(--text-xs);font-weight:600;padding:.2rem .55rem;border-radius:var(--radius-full);margin-bottom:var(--space-3);letter-spacing:.04em}
+
+/* ─── VARIANT TABLE ─── */
+.var-table{width:100%;border-collapse:collapse;font-size:var(--text-sm);background:var(--color-surface);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.var-table th{background:var(--color-surface-offset);color:var(--color-text-muted);font-weight:600;font-size:var(--text-xs);letter-spacing:.05em;text-transform:uppercase;padding:var(--space-3) var(--space-4);text-align:left;border-bottom:1px solid var(--color-divider)}
+.var-table td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-divider);vertical-align:top;color:var(--color-text)}
+.var-table tr:last-child td{border-bottom:none}
+.var-table td:first-child{font-family:var(--font-display);font-weight:600;font-size:var(--text-base);color:var(--color-primary)}
+.var-badge{display:inline-block;background:var(--color-primary-highlight);color:var(--color-primary);padding:.1rem .4rem;border-radius:var(--radius-sm);font-size:var(--text-xs);font-weight:600;margin:.1rem .1rem;font-family:var(--font-body)}
+
+/* ─── CALLOUT BOXES ─── */
+.callout{border-left:3px solid var(--color-accent);background:color-mix(in oklch,var(--color-accent) 7%,var(--color-surface));border-radius:0 var(--radius-md) var(--radius-md) 0;padding:var(--space-4) var(--space-5)}
+.callout.tip{border-left-color:var(--color-accent2);background:color-mix(in oklch,var(--color-accent2) 7%,var(--color-surface))}
+.callout.warn{border-left-color:#b87333;background:color-mix(in oklch,#b87333 7%,var(--color-surface))}
+.callout-label{font-size:var(--text-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-2)}
+.callout.tip .callout-label{color:var(--color-accent2)}
+.callout.warn .callout-label{color:#b87333}
+.callout p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:none}
+
+/* ─── STEP LIST ─── */
+.step-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-4)}
+.step-list li{display:flex;gap:var(--space-4);align-items:flex-start}
+.step-num{flex-shrink:0;width:28px;height:28px;background:var(--color-primary);color:#fff;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:700;margin-top:.15rem}
+.step-body{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.65}
+.step-body strong{color:var(--color-text);display:block;font-size:var(--text-sm);margin-bottom:.2rem}
+
+/* ─── CODE BLOCK ─── */
+.code-block{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);font-family:'Courier New',monospace;font-size:var(--text-xs);color:var(--color-text);line-height:1.75;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.code-block .kw{color:var(--color-primary);font-weight:600}
+.code-block .cm{color:var(--color-text-faint);font-style:italic}
+
+/* ─── CHECKLIST ─── */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
+.checklist li{display:flex;align-items:flex-start;gap:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted)}
+.checklist li::before{content:"□";color:var(--color-primary);font-size:1.1em;line-height:1;flex-shrink:0;margin-top:.05rem}
+
+/* ─── GEOGRAPHY MAP NOTE ─── */
+.geo-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+@media(max-width:540px){.geo-box{grid-template-columns:1fr}}
+.geo-region{border-right:1px solid var(--color-divider);padding-right:var(--space-5)}
+.geo-region:last-child{border-right:none;padding-right:0}
+@media(max-width:540px){.geo-region{border-right:none;border-bottom:1px solid var(--color-divider);padding-right:0;padding-bottom:var(--space-4)}}
+.geo-label{font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-3)}
+.geo-items{list-style:none;display:flex;flex-direction:column;gap:var(--space-2)}
+.geo-items li{font-size:var(--text-sm);color:var(--color-text-muted)}
+.geo-items li strong{color:var(--color-text)}
+
+/* ─── FOOTER ─── */
+.site-footer{border-top:1px solid var(--color-divider);padding-block:var(--space-10);margin-top:var(--space-20)}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:var(--space-6)}
+.footer-brand{font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;color:var(--color-primary);margin-bottom:var(--space-2)}
+.footer-copy{font-size:var(--text-xs);color:var(--color-text-faint);max-width:44ch}
+.footer-links{display:flex;gap:var(--space-5)}
+.footer-links a{font-size:var(--text-sm);color:var(--color-text-muted);text-decoration:none}
+.footer-links a:hover{color:var(--color-primary)}
+.badge-row{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-3)}
+.open-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem var(--space-3);background:var(--color-tag-bg);color:var(--color-tag-text);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a class="sr-only" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo-lockup" href="#">
+      <!-- SVG Logo: stylized compass rose over document lines -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="Chihuahua Genealogy Guide logo">
+        <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.2" opacity=".15"/>
+        <circle cx="18" cy="18" r="6" fill="var(--color-primary)" opacity=".85"/>
+        <line x1="18" y1="2" x2="18" y2="10" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18" y1="26" x2="18" y2="34" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="2" y1="18" x2="10" y2="18" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="26" y1="18" x2="34" y2="18" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6.5" y1="6.5" x2="12" y2="12" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+        <line x1="24" y1="24" x2="29.5" y2="29.5" stroke="var(--color-primary)" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      </svg>
+      <span>
+        <span class="logo-name">Chihuahua Genealogy Field Guide</span>
+        <span class="logo-sub">Civil Registry · FamilySearch · OCR Strategies</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#geography">Geography</a></li>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#names">Names</a></li>
+        <li><a href="#ocr">OCR & Search</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="gh-btn" href="https://github.com" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Open-Source Reference · México · Estado de Chihuahua
+    </div>
+    <h1>Researching <em>Registro Civil</em> Records in Chihuahua & Surrounds</h1>
+    <p class="hero-desc">A practical field guide synthesizing strategies for navigating FamilySearch collections, decoding OCR errors, tracking surname variants, and applying GPS-compliant genealogical methodology — distilled from active case research on families in northern Chihuahua.</p>
+    <div class="hero-meta">
+      <span class="meta-pill"><strong>Region</strong> Chihuahua, Durango, Sonora border zones</span>
+      <span class="meta-pill"><strong>Periods</strong> 1859 – 1970s Civil Registration</span>
+      <span class="meta-pill"><strong>Standard</strong> BCG / GPS compliant</span>
+      <span class="meta-pill"><strong>License</strong> MIT · Open Source</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+  <div class="container container--wide">
+    <div class="content-layout">
+
+      <!-- TOC -->
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">Contents</p>
+        <ul class="toc-list">
+          <li><a href="#geography">1. Geography & Jurisdictions</a></li>
+          <li><a href="#records">2. Civil Registry Overview</a></li>
+          <li><a href="#records-types">3. Record Types Decoded</a></li>
+          <li><a href="#names">4. Name Variants & OCR Errors</a></li>
+          <li><a href="#ocr">5. OCR Search Strategies</a></li>
+          <li><a href="#familysearch">6. FamilySearch Navigation</a></li>
+          <li><a href="#workflow">7. Research Workflow</a></li>
+          <li><a href="#ai">8. AI & Ethical Use</a></li>
+          <li><a href="#checklist">9. Researcher Checklist</a></li>
+          <li><a href="#resources">10. Resources & Links</a></li>
+        </ul>
+      </aside>
+
+      <!-- DOCUMENT BODY -->
+      <article>
+
+        <!-- 1. Geography -->
+        <section class="doc-section" id="geography">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Geography & Jurisdictions</h2>
+          </div>
+          <div class="section-body">
+            <p>Chihuahua is Mexico's largest state, with families often spanning multiple municipios and even crossing into Durango or Sonora. Understanding ecclesiastical versus civil boundaries is essential — church parishes and civil registry oficialías do not always align.</p>
+            <div class="geo-box">
+              <div class="geo-region">
+                <div class="geo-label">Northern / Central Chihuahua</div>
+                <ul class="geo-items">
+                  <li><strong>Cuauhtémoc</strong> — Mennonite and mestizo records, strong 20th c. civil registry</li>
+                  <li><strong>Guerrero</strong> — Sierra Madre foothills, mining communities</li>
+                  <li><strong>Namiquipa</strong> — Cattle ranching families; colonias militares records</li>
+                  <li><strong>Madera / Temósachic</strong> — Logging era records, Rarámuri adjacent zones</li>
+                  <li><strong>Chihuahua City</strong> — State archive headquarters, duplicate civil copies</li>
+                </ul>
+              </div>
+              <div class="geo-region">
+                <div class="geo-label">Cross-Border Zones to Check</div>
+                <ul class="geo-items">
+                  <li><strong>Durango (Tepehuanes, Guanaceví)</strong> — Families often migrated between states</li>
+                  <li><strong>Sonora (Moctezuma, Sahuaripa)</strong> — Mining migration patterns</li>
+                  <li><strong>Sinaloa border parishes</strong> — Some ecclesiastical records cover Chihuahua families</li>
+                  <li><strong>Texas border (El Paso / Ciudad Juárez)</strong> — 1910–1920 revolution migration</li>
+                </ul>
+              </div>
+            </div>
+            <div class="callout">
+              <div class="callout-label">Key Principle</div>
+              <p>A civil registro oficialía is located at the <em>municipal seat</em>. Population size determines how many oficialías operate in each location. Always search the seat town first, then surrounding ranchos that fed into it.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Civil Registry -->
+        <section class="doc-section" id="records">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Civil Registry Overview</h2>
+          </div>
+          <div class="section-body">
+            <p>Mexico's civil registry was established under the Reform Laws of 1857–1859 by President Benito Juárez. The first known birth certificate was issued in <strong>Allende, Nuevo León on November 10, 1859</strong>, with national expansion occurring between 1861–1866.</p>
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-tag">Timeline</div>
+                <h3 class="card-title">Registry Start Dates</h3>
+                <p class="card-body">1857: Constitution mandates civil registry<br>1859: Organic Law by Juárez<br>1861: Mexico City first certificates<br>1861–1866: National expansion<br><br><strong>Rule of thumb:</strong> Any ancestor born, married, or died after 1861 in Chihuahua <em>should</em> have a civil record — completeness of survival varies by municipio.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Structure</div>
+                <h3 class="card-title">The Three Core Books</h3>
+                <p class="card-body">Each oficialía maintains separate books for:<br><br>• <strong>Nacimientos</strong> (Births)<br>• <strong>Matrimonios</strong> (Marriages)<br>• <strong>Defunciones</strong> (Deaths)<br><br>Each book was kept in <strong>duplicate</strong> — one copy stays local, one is sent to the state. FamilySearch microfilms are typically from the <em>state copy</em>.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Advanced</div>
+                <h3 class="card-title">Additional Books</h3>
+                <p class="card-body">Modern registries include 7 books total. Non-microfilmed books include:<br><br>• Divorces (Actas de Divorcio)<br>• Adoptions<br>• Acknowledgments of Paternity<br>• Sentencias (Legal sentences)<br><br>These require in-person archive access in Chihuahua City or the relevant municipal archive.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Record Types Decoded -->
+        <section class="doc-section" id="records-types">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Record Types Decoded</h2>
+          </div>
+          <div class="section-body">
+            <h3 class="subsection">Birth Certificate (Acta de Nacimiento)</h3>
+            <p>The birth certificate captures the full legal panorama of a new citizen. Key fields to extract:</p>
+            <ul class="step-list">
+              <li><span class="step-num">→</span><div class="step-body"><strong>Las Generales of the Presenter</strong> Name, age, marital status, occupation — this is the person who brought the child (often father, grandfather, or midwife). Their relationship to the child is stated.</div></li>
+              <li><span class="step-num">→</span><div class="step-body"><strong>Child's Information</strong> Full name, exact place and date of birth, whether presented alive (presented alive = <em>vivo/a</em>), legitimacy status.</div></li>
+              <li><span class="step-num">→</span><div class="step-body"><strong>Parents' Names</strong> Full names, often with occupations and residences.</div></li>
+              <li><span class="step-num">→</span><div class="step-body"><strong>Grandparents' Names</strong> Frequently recorded — a genealogical goldmine extending the lineage two generations.</div></li>
+            </ul>
+
+            <h3 class="subsection" style="margin-top:var(--space-6)">Marriage Process (Proceso Matrimonial)</h3>
+            <p>Marriage was a multi-step legal process. Looking for the marriage certificate alone means missing 2–3 preceding documents in the <em>same book</em>:</p>
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-tag">Step 1 · 3–4 weeks before</div>
+                <h3 class="card-title">Presentación Matrimonial</h3>
+                <p class="card-body">The groom appears with witnesses and declares intent to marry. Contains the most detailed biographical information — including <strong>biological</strong> parents (vs. adoptive parents in later documents). Always look ~3–4 weeks before the marriage date.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Step 2 · Same day</div>
+                <h3 class="card-title">Acta Previa</h3>
+                <p class="card-body">License verification. Confirms communication with other civil registry offices (key if the couple resided in different jurisdictions). Schedules marriage date and time. Usually the entry <em>immediately before</em> the marriage on the same day.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Optional</div>
+                <h3 class="card-title">Misiva Matrimonial</h3>
+                <p class="card-body">A correspondence letter when bride or groom resided in a <em>different</em> civil registry jurisdiction. This document provides rich cross-jurisdiction detail and can point to the family's home municipio. Critical for families that moved before marriage.</p>
+              </div>
+            </div>
+
+            <h3 class="subsection" style="margin-top:var(--space-6)">Death Certificate (Acta de Defunción)</h3>
+            <p>Death records are often the first document found and the starting point for working backward. Essential fields:</p>
+            <div class="callout tip">
+              <div class="callout-label">Pro Tip</div>
+              <p>The informant for a death certificate is identified in "las generales" — their relationship to the deceased reveals family composition. Analyze <em>who</em> reported the death as much as what they reported. Burial must occur within 24–48 hours; burial place is always listed.</p>
+            </div>
+            <ul class="checklist" style="margin-top:var(--space-4)">
+              <li>Full name of deceased, age, residence, occupation</li>
+              <li>Spouse's name (confirms marriage even without a marriage certificate)</li>
+              <li>Cause and circumstances of death</li>
+              <li>Parents' names (sometimes — especially in earlier records)</li>
+              <li>Witness profiles (often neighbors or relatives = FAN Club leads)</li>
+              <li>Burial location (often reveals hometown for migrants)</li>
+              <li>Whether a will (testamento) was mentioned</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 4. Name Variants -->
+        <section class="doc-section" id="names">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Name Variants & OCR Errors</h2>
+          </div>
+          <div class="section-body">
+            <p>Northern Chihuahua records present systematic naming challenges: regional spelling traditions, phonetic OCR errors from 19th–early 20th century handwriting, and indexer interpretations. This table documents common variants encountered in active case research.</p>
+            <table class="var-table">
+              <thead>
+                <tr>
+                  <th>Canonical Name</th>
+                  <th>Common Variants in Records</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Maclovio</td>
+                  <td>
+                    <span class="var-badge">Modorio</span>
+                    <span class="var-badge">Maclobio</span>
+                    <span class="var-badge">Marclovio</span>
+                    <span class="var-badge">Maclogio</span>
+                    <span class="var-badge">Maclavío</span>
+                  </td>
+                  <td>OCR frequently misreads the rare "cl" digraph; manual image review essential. Search all variants in FamilySearch Catalog.</td>
+                </tr>
+                <tr>
+                  <td>Petra</td>
+                  <td>
+                    <span class="var-badge">Petrita</span>
+                    <span class="var-badge">Pedro (OCR)</span>
+                    <span class="var-badge">Petra</span>
+                  </td>
+                  <td>Diminutives used interchangeably in informal and formal records.</td>
+                </tr>
+                <tr>
+                  <td>Morales / Durán</td>
+                  <td>
+                    <span class="var-badge">Moralez</span>
+                    <span class="var-badge">Duran</span>
+                    <span class="var-badge">Durán</span>
+                    <span class="var-badge">Durand</span>
+                  </td>
+                  <td>Diacritical marks inconsistently applied. Search both accented and unaccented forms.</td>
+                </tr>
+                <tr>
+                  <td>Piña / Pina</td>
+                  <td>
+                    <span class="var-badge">Pina</span>
+                    <span class="var-badge">Piña</span>
+                    <span class="var-badge">Peña (OCR)</span>
+                    <span class="var-badge">Pena</span>
+                  </td>
+                  <td>Tilde frequently dropped by indexers or OCR. Ñ/N substitution is the most common error in FamilySearch indexes.</td>
+                </tr>
+                <tr>
+                  <td>Guadalupe</td>
+                  <td>
+                    <span class="var-badge">Lupe</span>
+                    <span class="var-badge">Lupita</span>
+                    <span class="var-badge">Guadal.</span>
+                  </td>
+                  <td>Very common Chihuahua name; disambiguation requires additional fields (parents, dates).</td>
+                </tr>
+                <tr>
+                  <td>Concepción</td>
+                  <td>
+                    <span class="var-badge">Concha</span>
+                    <span class="var-badge">Conchita</span>
+                    <span class="var-badge">Concep.</span>
+                    <span class="var-badge">Cepcíon (OCR)</span>
+                  </td>
+                  <td>OCR frequently fails on accented Spanish consonants.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout warn" style="margin-top:var(--space-5)">
+              <div class="callout-label">Naming Conventions</div>
+              <p>In Mexican civil records, children take the <strong>paternal surname first, maternal surname second</strong> (e.g., "Juan García Morales"). Women rarely changed surnames at marriage in 19th-century Chihuahua records — search under maiden name throughout life. Always extract both apellidos from every ancestor.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. OCR Strategies -->
+        <section class="doc-section" id="ocr">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">OCR & Search Strategies</h2>
+          </div>
+          <div class="section-body">
+            <p>OCR and manual indexing errors are systemic in FamilySearch's Mexican civil registry collections. When text searches fail, shift to image-browsing strategies using known DGS numbers.</p>
+
+            <h3 class="subsection">When Text Search Fails</h3>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><div class="step-body"><strong>Try wildcard searches</strong> Use asterisk (*) as a wildcard in FamilySearch: <code>Mac*vio</code> catches Maclovio, Maclobio, Maclogio. Combine with approximate birth year ±5 years.</div></li>
+              <li><span class="step-num">2</span><div class="step-body"><strong>Search phonetic neighbors</strong> OCR confuses visually similar letterforms in 19th-century script: <em>cl/d, ñ/n, v/b, u/n, ri/n</em>. Build a variant list before searching.</div></li>
+              <li><span class="step-num">3</span><div class="step-body"><strong>Use DGS number direct browse</strong> Navigate directly to the film using the FamilySearch Catalog DGS number (e.g., <strong>004985266</strong>) and browse image-by-image in chronological windows around known dates.</div></li>
+              <li><span class="step-num">4</span><div class="step-body"><strong>Search by relative's name</strong> If subject is unindexed, search for a known sibling, spouse, or parent whose name is simpler. Their records will cluster nearby.</div></li>
+              <li><span class="step-num">5</span><div class="step-body"><strong>Upload to AI for transcription</strong> Download the image, upload to an AI model (ChatGPT, Claude), and prompt: "Please transcribe this handwritten Mexican civil registry record in Spanish." Always verify against original image.</div></li>
+            </ul>
+
+            <h3 class="subsection" style="margin-top:var(--space-6)">FamilySearch Search Tips for Chihuahua</h3>
+            <div class="code-block"><span class="cm">// FamilySearch URL pattern for DGS image browsing</span>
+<span class="kw">BASE</span>: https://www.familysearch.org/ark:/61903/3:1:
+<span class="cm">// Collection: México, Chihuahua, Registro Civil, 1861-1997</span>
+<span class="kw">Collection ID</span>: 1923424
+<span class="kw">DGS Example</span>: 004985266  <span class="cm">// Defunciones, Cuauhtémoc region</span>
+
+<span class="cm">// Direct catalog search</span>
+familysearch.org/es/search/catalog/results?q.filmNumber=004985266
+
+<span class="cm">// Known misindexed record pattern (Maclovio → "Modorio")</span>
+<span class="kw">Strategy</span>: Browse DGS 004985266 image 328 directly — text search yields nothing</div>
+          </div>
+        </section>
+
+        <!-- 6. FamilySearch -->
+        <section class="doc-section" id="familysearch">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title">FamilySearch Navigation</h2>
+          </div>
+          <div class="section-body">
+            <p>FamilySearch holds the primary digital archive for Chihuahua civil records. Understanding collection structure prevents duplicate searching and wasted time.</p>
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-tag">Primary Collection</div>
+                <h3 class="card-title">México, Chihuahua, Registro Civil</h3>
+                <p class="card-body">Collection 1861–1997. Browsable by DGS number. Not all records are indexed — image browsing is often required. Duplicate copies (state vs. local) sometimes exist in separate DGS numbers with different image quality.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Access Strategy</div>
+                <h3 class="card-title">Catalog vs. Search</h3>
+                <p class="card-body">Use <strong>FamilySearch Catalog</strong> (film number search) when you know the DGS. Use <strong>Search Records</strong> when browsing by name. Images without indexes require the Catalog route. Note: some images have no attached actas — this is a cataloging gap, not absence of records.</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Tree Tool</div>
+                <h3 class="card-title">Family Tree Integration</h3>
+                <p class="card-body">Cross-reference findings against the FamilySearch Family Tree to identify existing researcher work and potential merges. Always verify independently — collaborative trees can propagate unverified data. Cite primary sources, not tree entries.</p>
+              </div>
+            </div>
+            <div class="callout tip" style="margin-top:var(--space-4)">
+              <div class="callout-label">Important</div>
+              <p>When a record shows "no attached actas" in FamilySearch, <strong>do not conclude the record doesn't exist</strong>. Navigate to the image directly via the DGS and browse manually. Cataloging errors are common in large microfilm digitization projects.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Research Workflow -->
+        <section class="doc-section" id="workflow">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title">GPS-Compliant Research Workflow</h2>
+          </div>
+          <div class="section-body">
+            <p>Apply the Genealogical Proof Standard throughout. This workflow is adapted for northern Mexico civil registry research and integrates the FAN Club strategy for breaking through brick walls.</p>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><div class="step-body"><strong>Anchor on Known Facts</strong> Begin with the death certificate or most recent document. Extract all names (spouse, parents, witnesses, informant). These are your FAN Club starting points.</div></li>
+              <li><span class="step-num">2</span><div class="step-body"><strong>Build a Working Timeline</strong> Map every known date and event chronologically. Identify gaps. Gaps tell you where to look next — and what record types would exist for those periods.</div></li>
+              <li><span class="step-num">3</span><div class="step-body"><strong>Create a Name Variant List</strong> Before any search session, document all known name variants for every person and surname in scope. Include OCR error patterns specific to the handwriting era.</div></li>
+              <li><span class="step-num">4</span><div class="step-body"><strong>Perform Reasonably Exhaustive Search</strong> Search all available collections for the target municipio, neighboring municipios, and the state copy. Document negative results — they are evidence.</div></li>
+              <li><span class="step-num">5</span><div class="step-body"><strong>Apply FAN Club (Cluster Research)</strong> Research family, associates, and neighbors. Migration often happened in family groups. If a record for your subject is missing, a sibling or neighbor's record may supply the same information.</div></li>
+              <li><span class="step-num">6</span><div class="step-body"><strong>Analyze All Evidence Types</strong> Direct, indirect, and negative evidence each contribute differently. Look for <em>convergence</em> — multiple independent sources pointing to the same conclusion — not a single "magic document."</div></li>
+              <li><span class="step-num">7</span><div class="step-body"><strong>Resolve Conflicting Evidence</strong> Never ignore conflicts. When two records give different birth years or parent names, analyze informant reliability for each (contemporaneous vs. later reports; primary vs. secondary information).</div></li>
+              <li><span class="step-num">8</span><div class="step-body"><strong>Cite Everything</strong> Cite the specific DGS number, image number, and collection. Note whether data came from the index or the image. Log AI-assisted transcriptions as such in your citation.</div></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 8. AI Use -->
+        <section class="doc-section" id="ai">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title">AI-Assisted Research: Ethical Use</h2>
+          </div>
+          <div class="section-body">
+            <p>AI tools can dramatically accelerate transcription, translation, and pattern recognition in genealogical research — but they introduce hallucination risks that require discipline to manage. The following framework is derived from BCG-aligned best practices.</p>
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-tag">Do</div>
+                <h3 class="card-title">Effective AI Uses</h3>
+                <p class="card-body">• Transcribe handwritten images to searchable text<br>• Translate Spanish civil registry documents<br>• Generate name variant lists from a known spelling<br>• Create timelines from a list of facts<br>• Identify migration patterns from multi-record data<br>• Draft narratives from confirmed facts</p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Don't</div>
+                <h3 class="card-title">AI Limitations</h3>
+                <p class="card-body">• Cannot resolve conflicting evidence<br>• Cannot apply cultural/historical nuance<br>• Cannot replace professional genealogical judgment<br>• May hallucinate plausible-sounding but false records<br>• Training data may contain bias about marginalized communities</p>
+              </div>
+            </div>
+            <div class="callout warn" style="margin-top:var(--space-4)">
+              <div class="callout-label">Golden Rule</div>
+              <p><strong>Always view the original image.</strong> Verify every AI transcription and translation against the source document. Cite AI-assisted processes when appropriate. Apply genealogical standards of evidence — AI is a tool, not an authority.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Checklist -->
+        <section class="doc-section" id="checklist">
+          <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title">Pre-Search Researcher Checklist</h2>
+          </div>
+          <div class="section-body">
+            <p>Use this checklist before beginning a new search session in Chihuahua civil registry records.</p>
+            <ul class="checklist">
+              <li>Identified target municipio AND confirmed its civil registry oficialía seat</li>
+              <li>Listed all surname variants (diacritics, phonetic OCR errors, abbreviations)</li>
+              <li>Listed all given name variants for every person in scope</li>
+              <li>Determined approximate date range (±5–10 years for each event)</li>
+              <li>Located the relevant DGS film number(s) in FamilySearch Catalog</li>
+              <li>Checked whether collection is indexed or image-browse only</li>
+              <li>Identified at least 2 FAN Club members to cross-search</li>
+              <li>Reviewed neighboring municipios for geographic overlap</li>
+              <li>Noted whether state copy vs. local copy is being searched (different DGS may exist)</li>
+              <li>Prepared a research log template to document positive AND negative results</li>
+              <li>Planned to extract "las generales" of all informants and witnesses found</li>
+              <li>Committed to viewing original image (not index entry alone) for every hit</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 10. Resources -->
+        <section class="doc-section" id="resources">
+          <div class="section-header">
+            <span class="section-number">10</span>
+            <h2 class="section-title">Resources & Links</h2>
+          </div>
+          <div class="section-body">
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-tag">FamilySearch</div>
+                <h3 class="card-title">Chihuahua Collections</h3>
+                <p class="card-body">
+                  <a href="https://www.familysearch.org/search/collection/1923424" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">México, Chihuahua, Registro Civil 1861–1997</a><br><br>
+                  <a href="https://www.familysearch.org/es/search/catalog/results?q.filmNumber=004985266" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">DGS 004985266 — Catalog Browse</a><br><br>
+                  <a href="https://www.familysearch.org/es/tree/pedigree/landscape/GDK2-9BQ" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">Reference Pedigree: Piña–Morales Line</a>
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Standards</div>
+                <h3 class="card-title">Professional Organizations</h3>
+                <p class="card-body">
+                  <a href="https://bcgcertification.org" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">Board for Certification of Genealogists (BCG)</a><br><br>
+                  <a href="https://www.icapgen.org" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary)">ICAPGen — International Commission</a><br><br>
+                  GPS (Genealogical Proof Standard) governs all conclusions in this guide.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-tag">Contribute</div>
+                <h3 class="card-title">Open Source</h3>
+                <p class="card-body">This guide is MIT licensed. Contributions welcome via GitHub pull request:<br><br>• Add name variant tables for other Chihuahua municipios<br>• Document additional DGS numbers and their coverage<br>• Submit corrected OCR transcription patterns<br>• Translate sections to Spanish</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">Chihuahua Genealogy Field Guide</div>
+      <p class="footer-copy">An open-source reference for genealogists researching civil registry records in northern Mexico. Distilled from active case research. Not affiliated with FamilySearch or any official archive.</p>
+      <div class="badge-row">
+        <span class="open-badge">MIT License</span>
+        <span class="open-badge">Open Source</span>
+        <span class="open-badge">GPS Standard</span>
+        <span class="open-badge">BCG Aligned</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#geography">Geography</a>
+      <a href="#records">Records</a>
+      <a href="#workflow">Workflow</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Dark mode toggle
+(function(){
+  const t=document.querySelector('[data-theme-toggle]');
+  const r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  if(t)t.addEventListener('click',()=>{
+    d=d==='dark'?'light':'dark';
+    r.setAttribute('data-theme',d);
+    t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode');
+    t.innerHTML=d==='dark'?
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+
+// Active TOC tracking
+const sections=document.querySelectorAll('.doc-section[id]');
+const tocLinks=document.querySelectorAll('.toc-list a');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tocLinks.forEach(a=>{
+        a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);
+      });
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
